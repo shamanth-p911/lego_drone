@@ -1,0 +1,1069 @@
+      display: flex; align-items: center; gap: 6px;
+
+    .logo {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #fff;
+    }
+    .logo em { color: var(--green); font-style: normal; }
+    .tagline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 32px;
+    }
+
+    .drone-wrap {
+      margin: 24px 0 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .drone-svg {
+      width: 140px;
+      height: 100px;
+      animation: hover-drone 4s ease-in-out infinite;
+    }
+    @keyframes hover-drone {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,232,122,0.08);
+      border: 1px solid rgba(0,232,122,0.2);
+      color: var(--green);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 30px;
+      margin-bottom: 32px;
+    }
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #050a07;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .btn-primary:hover  { background: #00ff88; }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled {
+      background: #1e2530;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .btn-danger:hover  { background: #ff1a42; }
+    .btn-danger:active { transform: scale(0.97); }
+
+    .status-bar {
+      display: flex;
+      gap: 24px;
+      background: rgba(0,232,122,0.05);
+      border: 1px solid rgba(0,232,122,0.15);
+      border-radius: 10px;
+      padding: 12px 20px;
+      margin-bottom: 28px;
+    }
+    .status-item {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text2);
+    }
+    .status-item strong { color: var(--text); }
+    .sdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .sdot-green { background: var(--green); }
+    .sdot-cyan  { background: var(--cyan);  }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .dash-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 12px;
+      text-align: center;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .dash-card:hover {
+      border-color: rgba(0,232,122,0.3);
+      background: rgba(0,232,122,0.05);
+      transform: translateY(-3px);
+    }
+    .dash-icon { font-size: 36px; }
+    .dash-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text2);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .interactive-model-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .interactive-model-card:hover {
+      transform: scale(1.02);
+      border-color: var(--cyan);
+    }
+    .click-prompt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #canvas3d-container {
+      width: 100%;
+      height: 180px;
+      background: #090c12;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+    }
+
+    .check-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: background .15s;
+      user-select: none;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row:hover { background: rgba(255,255,255,0.05); }
+    .cbox {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border2);
+      background: transparent;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s;
+    }
+    .cbox.on { background: var(--green); border-color: var(--green); }
+    .cbox.on::after { content: '✓'; font-size: 12px; color: #050a07; font-weight: 700; }
+    .check-text { font-size: 13px; color: var(--text2); }
+
+    .motor-panel {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; padding: 10px 0;
+    }
+    .rotor-svg { width: 90px; height: 90px; }
+    .rotor-blade {
+      transform-origin: 45px 45px;
+      transition: transform .1s;
+    }
+    .spinning .rotor-blade {
+      animation: rotor-spin 0.18s linear infinite;
+    }
+    @keyframes rotor-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .motor-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .motor-status.live { color: var(--green); }
+
+    .warn-badge {
+      background: rgba(255,51,85,0.08);
+      border: 1px solid rgba(255,51,85,0.2);
+      color: #ff7793;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 7px 16px;
+      border-radius: 7px;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .tel-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tel-row:last-child { border-bottom: none; }
+    .tel-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text2);
+    }
+    .tel-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: var(--cyan);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .connect-icon {
+      font-size: 60px;
+      display: block;
+      text-align: center;
+      margin: 16px 0 8px;
+      transition: all .3s;
+    }
+    #statusText {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--cyan);
+      text-align: center;
+      margin: 10px 0 28px;
+    }
+
+    .emoji-row {
+      display: flex; gap: 14px;
+      justify-content: center;
+      margin: 24px 0 36px;
+    }
+    .emoji-opt {
+      font-size: 32px;
+      width: 70px; height: 70px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      opacity: 0.4;
+      transition: all .2s;
+    }
+    .emoji-opt:hover { opacity: 0.8; transform: scale(1.07); }
+    .emoji-opt.picked {
+      opacity: 1;
+      border-color: rgba(0,232,122,0.4);
+      background: rgba(0,232,122,0.08);
+      transform: scale(1.1);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 14, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 640px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 212, 255, 0.15);
+    }
+    .close-modal {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.05);
+      border: none; color: #fff;
+      font-size: 18px; width: 36px; height: 36px;
+      border-radius: 50%; cursor: pointer;
+    }
+    .close-modal:hover { background: var(--red); }
+    .kid-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .interactive-svg-container {
+      background: var(--black);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .interactive-svg-container svg {
+      width: 100%;
+      height: auto;
+    }
+    .hoverable-part {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hoverable-part:hover, .hoverable-part.active-part {
+      stroke: var(--cyan) !important;
+      fill: rgba(0, 212, 255, 0.2) !important;
+      filter: drop-shadow(0px 0px 6px var(--cyan));
+    }
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 180px;
+    }
+    .info-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .info-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .center { text-align: center; }
+    .text-orange { color: #ffa500 !important; }
+    .mt8  { margin-top: 8px;  }
+    .mt16 { margin-top: 16px; }
+    .mt24 { margin-top: 24px; }
+    .mt32 { margin-top: 32px; }
+    .flex-row { display: flex; align-items: center; gap: 12px; }
+    .flex-center { display: flex; justify-content: center; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <div id="s-welcome" class="screen active center">
+    <div class="drone-wrap">
+      <svg class="drone-svg" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="70" y1="50" x2="22" y2="28" stroke="#2a3545" stroke-width="5" stroke-linecap="round"/>
+        <line x1="70" y1="50" x2="118" y2="28" stroke="#2a3545" stroke-width="5" stroke-linecap="round"/>
+        <line x1="70" y1="50" x2="22" y2="72" stroke="#2a3545" stroke-width="5" stroke-linecap="round"/>
+        <line x1="70" y1="50" x2="118" y2="72" stroke="#2a3545" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="22" cy="28" r="14" fill="#141820" stroke="#1e2a38" stroke-width="2"/>
+        <circle cx="118" cy="28" r="14" fill="#141820" stroke="#1e2a38" stroke-width="2"/>
+        <circle cx="22" cy="72" r="14" fill="#141820" stroke="#1e2a38" stroke-width="2"/>
+        <circle cx="118" cy="72" r="14" fill="#141820" stroke="#1e2a38" stroke-width="2"/>
+        <g class="r-group" id="r1" style="transform-origin:22px 28px">
+          <ellipse cx="22" cy="20" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+          <ellipse cx="22" cy="36" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+        </g>
+        <g class="r-group" id="r2" style="transform-origin:118px 28px">
+          <ellipse cx="118" cy="20" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+          <ellipse cx="118" cy="36" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+        </g>
+        <g class="r-group" id="r3" style="transform-origin:22px 72px">
+          <ellipse cx="22" cy="64" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+          <ellipse cx="22" cy="80" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+        </g>
+        <g class="r-group" id="r4" style="transform-origin:118px 72px">
+          <ellipse cx="118" cy="64" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+          <ellipse cx="118" cy="80" rx="9" ry="3.5" fill="#00e87a" opacity="0.9"/>
+        </g>
+        <rect x="52" y="38" width="36" height="24" rx="8" fill="#1a2130" stroke="#2a3a50" stroke-width="1.5"/>
+        <circle cx="70" cy="55" r="7" fill="#0e1520" stroke="#2a3a50" stroke-width="1"/>
+        <circle cx="70" cy="55" r="3.5" fill="#00d4ff" opacity="0.6"/>
+        <circle cx="70" cy="40" r="2.5" fill="#00e87a"/>
+        <line x1="58" y1="62" x2="54" y2="72" stroke="#2a3545" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="82" y1="62" x2="86" y2="72" stroke="#2a3545" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="50" y1="72" x2="58" y2="72" stroke="#2a3545" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="82" y1="72" x2="90" y2="72" stroke="#2a3545" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="logo">FLY<em>CAMP</em></div>
+    <div class="tagline">Drone Operations Platform</div>
+
+    <br/>
+    <div class="pill">
+      <span class="pill-dot"></span>
+      Badge Scanner Ready
+    </div>
+
+    <br/>
+    <button class="btn-primary" onclick="go('s-connect')">Initialize Session</button>
+    <p style="margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">v2.4.1 — Firmware Up To Date</p>
+  </div>
+
+
+  <div id="s-connect" class="screen center">
+    <button class="back-btn" onclick="go('s-welcome')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      Back
+    </button>
+
+    <div class="page-title" style="margin-top:16px">Pairing Drone</div>
+    <div class="page-sub">Power on your drone and ensure it is broadcasting.</div>
+
+    <span class="connect-icon" id="connectIcon">📡</span>
+    <div id="statusText">Awaiting command...</div>
+
+    <button class="btn-primary" id="connectBtn" onclick="doConnect()">Connect Now</button>
+    <br/>
+    <button class="btn-ghost mt16" onclick="go('s-welcome')">Cancel</button>
+  </div>
+
+
+  <div id="s-dashboard" class="screen">
+    <div class="page-title" style="color:var(--green)">&#x2713; Drone Online</div>
+    <div class="page-sub">Select an operations module.</div>
+
+    <div class="status-bar">
+      <div class="status-item"><span class="sdot sdot-green"></span>Battery: <strong>100%</strong></div>
+      <div class="status-item"><span class="sdot sdot-cyan"></span>Signal: <strong>Excellent</strong></div>
+      <div class="status-item"><span class="sdot sdot-green"></span>GPS: <strong>Fixed</strong></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card" onclick="go('s-spin')">
+        <div class="dash-icon">&#x1F300;</div>
+        <div class="dash-label">Motor Test</div>
+      </div>
+      <div class="dash-card" onclick="go('s-sensors'); startTel()">
+        <div class="dash-icon">&#x1F9ED;</div>
+        <div class="dash-label">Sensor Suite</div>
+      </div>
+    </div>
+
+    <div class="flex-center mt8">
+      <button class="btn-ghost" onclick="go('s-feedback')">End Session</button>
+    </div>
+  </div>
+
+
+  <div id="s-sensors" class="screen">
+    <button class="back-btn" onclick="go('s-dashboard'); stopTel()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      Back
+    </button>
+
+    <div class="page-title" style="margin-top:16px">Sensor Suite</div>
+    <div class="page-sub">Live orientation view sync'd from local telemetry matrix processors.</div>
+
+    <div class="three-col">
+      <div class="interactive-model-card" onclick="openDroneModal()">
+        <div class="card-title">Anatomy Blueprint</div>
+        <svg width="90" height="90" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="70" y1="70" x2="25" y2="25" stroke="var(--cyan)" stroke-width="2.5" stroke-dasharray="2 2" opacity="0.6"/>
+          <line x1="70" y1="70" x2="115" y2="25" stroke="var(--cyan)" stroke-width="2.5" stroke-dasharray="2 2" opacity="0.6"/>
+          <line x1="70" y1="70" x2="25" y2="115" stroke="var(--cyan)" stroke-width="2.5" stroke-dasharray="2 2" opacity="0.6"/>
+          <line x1="70" y1="70" x2="115" y2="115" stroke="var(--cyan)" stroke-width="2.5" stroke-dasharray="2 2" opacity="0.6"/>
+          <circle cx="25" cy="25" r="14" stroke="var(--text2)" stroke-width="1" stroke-dasharray="4 2"/>
+          <circle cx="115" cy="25" r="14" stroke="var(--text2)" stroke-width="1" stroke-dasharray="4 2"/>
+          <rect x="50" y="50" width="40" height="40" rx="8" fill="var(--card)" stroke="var(--cyan)" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="6" fill="rgba(0, 212, 255, 0.2)" stroke="var(--cyan)" stroke-width="1"/>
+        </svg>
+        <span class="click-prompt">🔬 Inspect Parts</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3D Attitude Indicator</div>
+        <div id="canvas3d-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Live Data Feed</div>
+        <div class="tel-row">
+          <span class="tel-label">Roll (X)</span>
+          <span class="tel-val" id="gx">0.00°</span>
+        </div>
+        <div class="tel-row">
+          <span class="tel-label">Pitch (Y)</span>
+          <span class="tel-val" id="gy">0.00°</span>
+        </div>
+        <div class="tel-row">
+          <span class="tel-label">Yaw (Z)</span>
+          <span class="tel-val" id="gz">0.00°</span>
+        </div>
+        <div class="tel-row">
+          <span class="tel-label">Accel Z</span>
+          <span class="tel-val" id="az">9.81</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="s-spin" class="screen">
+    <button class="back-btn" onclick="go('s-dashboard')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      Back
+    </button>
+
+    <div class="page-title" style="margin-top:16px">Motor Test</div>
+    <div class="warn-badge">&#x26A0;&nbsp; Verify propeller clearance before arming</div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Pre-flight Checklist</div>
+        <div class="check-row" onclick="toggleCheck(this)">
+          <div class="cbox"></div>
+          <span class="check-text">Clear airspace confirmed</span>
+        </div>
+        <div class="check-row" onclick="toggleCheck(this)">
+          <div class="cbox"></div>
+          <span class="check-text">Frame on level surface</span>
+        </div>
+        <div class="check-row" onclick="toggleCheck(this)">
+          <div class="cbox"></div>
+          <span class="check-text">Battery pack secured</span>
+        </div>
+        <div class="check-row" onclick="toggleCheck(this)">
+          <div class="cbox"></div>
+          <span class="check-text">Safety perimeter cleared</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Motor Control</div>
+        <div class="motor-panel">
+          <svg id="rotorSvg" class="rotor-svg" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="45" y1="45" x2="18" y2="18" stroke="#2a3545" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="45" y1="45" x2="72" y2="18" stroke="#2a3545" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="45" y1="45" x2="18" y2="72" stroke="#2a3545" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="45" y1="45" x2="72" y2="72" stroke="#2a3545" stroke-width="3.5" stroke-linecap="round"/>
+            <g id="mr1" style="transform-origin:18px 18px">
+              <ellipse cx="18" cy="13" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+              <ellipse cx="18" cy="23" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+            </g>
+            <g id="mr2" style="transform-origin:72px 18px">
+              <ellipse cx="72" cy="13" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+              <ellipse cx="72" cy="23" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+            </g>
+            <g id="mr3" style="transform-origin:18px 72px">
+              <ellipse cx="18" cy="67" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+              <ellipse cx="18" cy="77" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+            </g>
+            <g id="mr4" style="transform-origin:72px 72px">
+              <ellipse cx="72" cy="67" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+              <ellipse cx="72" cy="77" rx="8" ry="3" fill="#00e87a" opacity="0.85"/>
+            </g>
+            <rect x="33" y="33" width="24" height="24" rx="6" fill="#141820" stroke="#2a3a50" stroke-width="1.5"/>
+            <circle cx="45" cy="45" r="4" fill="#00d4ff" opacity="0.5"/>
+          </svg>
+
+          <div class="motor-status" id="motorStatus">Standby</div>
+          <button class="btn-primary" id="armBtn" onclick="arm()" disabled>Arm Motors</button>
+          <button class="btn-danger" onclick="disarm()">Emergency Stop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="s-feedback" class="screen center">
+    <button class="back-btn" onclick="go('s-dashboard')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12L6 8l4-4"/></svg>
+      Back
+    </button>
+
+    <div class="page-title" style="margin-top:24px">Session Complete</div>
+    <div class="page-sub">Rate your flight experience.</div>
+
+    <div class="emoji-row">
+      <div class="emoji-opt" onclick="pick(this)">&#x1F61E;</div>
+      <div class="emoji-opt" onclick="pick(this)">&#x1F610;</div>
+      <div class="emoji-opt" onclick="pick(this)">&#x1F600;</div>
+      <div class="emoji-opt" onclick="pick(this)">&#x1F92F;</div>
+    </div>
+
+    <button class="btn-danger" onclick="disconnect()">Disconnect &amp; Exit</button>
+  </div>
+
+</div>
+
+
+<div class="modal-overlay" id="droneModal" onclick="closeDroneModalOnOverlay(event)">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeDroneModal()">✕</button>
+    <div class="page-title" style="font-size: 22px;">Drone Anatomy Lab 🔬</div>
+    <div class="page-sub" style="margin-bottom: 12px;">Move your mouse over a part to discover what it does!</div>
+    
+    <div class="kid-grid">
+      <div class="interactive-svg-container">
+        <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="70" y1="70" x2="30" y2="30" stroke="#3a4b63" stroke-width="6" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="110" y2="30" stroke="#3a4b63" stroke-width="6" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="30" y2="110" stroke="#3a4b63" stroke-width="6" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="110" y2="110" stroke="#3a4b63" stroke-width="6" stroke-linecap="round"/>
+
+          <rect class="hoverable-part" id="part-esc" x="42" y="42" width="10" height="14" rx="2" fill="#2c3e50" stroke="#34495e" stroke-width="1" onmouseover="showPartInfo('esc')" />
+          <rect class="hoverable-part" id="part-esc2" x="88" y="42" width="10" height="14" rx="2" fill="#2c3e50" stroke="#34495e" stroke-width="1" onmouseover="showPartInfo('esc')" />
+
+          <circle class="hoverable-part" id="part-motor1" cx="30" cy="30" r="10" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2" onmouseover="showPartInfo('motor')"/>
+          <circle class="hoverable-part" id="part-motor2" cx="110" cy="30" r="10" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2" onmouseover="showPartInfo('motor')"/>
+          <circle class="hoverable-part" id="part-motor3" cx="30" cy="110" r="10" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2" onmouseover="showPartInfo('motor')"/>
+          <circle class="hoverable-part" id="part-motor4" cx="110" cy="110" r="10" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2" onmouseover="showPartInfo('motor')"/>
+
+          <path class="hoverable-part" id="part-prop1" d="M12,30 Q30,18 48,30 Q30,42 12,30 Z" fill="rgba(0, 232, 122, 0.4)" stroke="var(--green)" stroke-width="1" onmouseover="showPartInfo('propeller')"/>
+          <path class="hoverable-part" id="part-prop2" d="M92,30 Q110,18 128,30 Q110,42 92,30 Z" fill="rgba(0, 232, 122, 0.4)" stroke="var(--green)" stroke-width="1" onmouseover="showPartInfo('propeller')"/>
+
+          <rect class="hoverable-part" id="part-fc" x="50" y="50" width="40" height="40" rx="8" fill="#1e272e" stroke="#00e87a" stroke-width="2" onmouseover="showPartInfo('fc')"/>
+          <rect x="62" y="62" width="16" height="16" rx="3" fill="#00d4ff" opacity="0.3" pointer-events="none"/>
+        </svg>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <div class="info-title" id="partTitle">Hover over a part! 🛸</div>
+        <div class="info-desc" id="partDesc">Point at any component on the blueprint setup diagram to learn how it gives your drone superpowers!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  /* ── Navigation ── */
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id !== 's-spin')     disarm();
+    if (id !== 's-sensors') stopTel();
+    
+    if (id === 's-sensors') {
+      setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 50);
+    }
+  }
+
+  /* ── Drone idle blade animation ── */
+  (function idleRotors() {
+    var speed = 0;
+    var dirs  = [1, -1, -1, 1];
+    var angles = [0, 0, 0, 0];
+    var groups = ['r1','r2','r3','r4'];
+    function tick() {
+      speed += (0.8 - speed) * 0.02;
+      groups.forEach(function(id, i) {
+        angles[i] += speed * dirs[i] * 3;
+        var el = document.getElementById(id);
+        if (el) el.style.transform = 'rotate(' + angles[i] + 'deg)';
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+  /* ── Connect ── */
+  function doConnect() {
+    var btn  = document.getElementById('connectBtn');
+    var icon = document.getElementById('connectIcon');
+    var st   = document.getElementById('statusText');
+    btn.disabled = true;
+    btn.textContent = 'Searching...';
+    st.textContent  = 'Scanning for drone...';
+    icon.style.animation = 'hover-drone 0.6s ease-in-out infinite';
+
+    setTimeout(function() {
+      st.textContent = 'Handshake established.';
+      icon.textContent = '✓';
+      icon.style.color = 'var(--green)';
+      icon.style.animation = 'none';
+      setTimeout(function() {
+        btn.disabled = false;
+        btn.textContent = 'Connect Now';
+        icon.textContent = '📡';
+        icon.style.color = '';
+        st.textContent = 'Awaiting command...';
+        go('s-dashboard');
+      }, 1000);
+    }, 2000);
+  }
+
+  /* ── Checklist ── */
+  function toggleCheck(row) {
+    var box = row.querySelector('.cbox');
+    box.classList.toggle('on');
+    var all   = document.querySelectorAll('#s-spin .cbox');
+    var allOn = Array.from(all).every(function(b) { return b.classList.contains('on'); });
+    document.getElementById('armBtn').disabled = !allOn;
+  }
+
+  /* ── Motor control ── */
+  var motorsOn = false;
+  var motorAnimId = null;
+  var mAngles  = [0,0,0,0];
+  var mDirs    = [1,-1,-1,1];
+  var mGroups  = ['mr1','mr2','mr3','mr4'];
+
+  function arm() {
+    motorsOn = true;
+    var status = document.getElementById('motorStatus');
+    var btn    = document.getElementById('armBtn');
+    status.textContent = 'Motors Armed';
+    status.classList.add('live');
+    btn.textContent = 'Disarm Motors';
+    btn.onclick = disarm;
+    spinMotors();
+  }
+
+  function spinMotors() {
+    var speed = 0;
+    function tick() {
+      if (!motorsOn) return;
+      speed += (18 - speed) * 0.08;
+      mGroups.forEach(function(id, i) {
+        mAngles[i] += speed * mDirs[i];
+        var el = document.getElementById(id);
+        if (el) el.style.transform = 'rotate(' + mAngles[i] + 'deg)';
+      });
+      motorAnimId = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function disarm() {
+    motorsOn = false;
+    if (motorAnimId) cancelAnimationFrame(motorAnimId);
+    var status = document.getElementById('motorStatus');
+    var btn    = document.getElementById('armBtn');
+    if (status) { status.textContent = 'Standby'; status.classList.remove('live'); }
+    if (btn)    { btn.textContent = 'Arm Motors'; btn.onclick = arm; btn.disabled = true; }
+    document.querySelectorAll('#s-spin .cbox').forEach(function(b) { b.classList.remove('on'); });
+  }
+
+
+  /* ── THREE.JS 3D DRONE GENERATION AND ENGINE RUNTIME ── */
+  let scene, camera, renderer, droneGroup;
+  let props3D = [];
+
+  function init3DSpace() {
+    const container = document.getElementById('canvas3d-container');
+    const width = container.clientWidth || 220;
+    const height = container.clientHeight || 180;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090c12);
+
+    camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 4, 7);
+    camera.lookAt(0, 0, 0);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(width, height);
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+    const directionalLight = new THREE.DirectionalLight(0x00d4ff, 0.8);
+    directionalLight.position.set(5, 10, 7);
+    scene.add(directionalLight);
+
+    droneGroup = new THREE.Group();
+
+    const bodyGeo = new THREE.BoxGeometry(1.2, 0.25, 1.2);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e272e, roughness: 0.4 });
+    const centralBody = new THREE.Mesh(bodyGeo, bodyMat);
+    droneGroup.add(centralBody);
+
+    const brainGeo = new THREE.BoxGeometry(0.4, 0.08, 0.4);
+    const brainMat = new THREE.MeshStandardMaterial({ color: 0x00e87a, emissive: 0x00e87a, emissiveIntensity: 0.3 });
+    const brainMesh = new THREE.Mesh(brainGeo, brainMat);
+    brainMesh.position.y = 0.13;
+    droneGroup.add(brainMesh);
+
+    const armMat = new THREE.MeshStandardMaterial({ color: 0x2c3e50 });
+    const armLocations = [
+      { x: 0.9, z: 0.9 }, { x: -0.9, z: 0.9 },
+      { x: 0.9, z: -0.9 }, { x: -0.9, z: -0.9 }
+    ];
+
+    armLocations.forEach((loc) => {
+      const armGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.3);
+      const arm = new THREE.Mesh(armGeo, armMat);
+      arm.position.set(loc.x / 2, 0, loc.z / 2);
+      arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(loc.x, 0, loc.z).normalize());
+      droneGroup.add(arm);
+
+      const motorGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.2, 16);
+      const motorMat = new THREE.MeshStandardMaterial({ color: 0x7f8c8d });
+      const motor = new THREE.Mesh(motorGeo, motorMat);
+      motor.position.set(loc.x, 0.1, loc.z);
+      droneGroup.add(motor);
+
+      const propGroup = new THREE.Group();
+      propGroup.position.set(loc.x, 0.22, loc.z);
+
+      const bladeGeo = new THREE.BoxGeometry(0.8, 0.02, 0.08);
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0x00e87a, transparent: true, opacity: 0.85 });
+      const blade = new THREE.Mesh(bladeGeo, bladeMat);
+      propGroup.add(blade);
+
+      droneGroup.add(propGroup);
+      props3D.push(propGroup);
+    });
+
+    scene.add(droneGroup);
+
+    const gridHelper = new THREE.GridHelper(8, 8, 0x4a5568, 0x141820);
+    gridHelper.position.y = -1.2;
+    scene.add(gridHelper);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      props3D.forEach((prop, index) => {
+        prop.rotation.y += (index % 2 === 0 ? 0.25 : -0.25);
+      });
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', onWindowResize, false);
+  }
+
+  function onWindowResize() {
+    if (!container3dActive()) return;
+    const container = document.getElementById('canvas3d-container');
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth, container.clientHeight);
+  }
+
+  function container3dActive() {
+    return document.getElementById('canvas3d-container') !== null;
+  }
+
+
+  /* ── Telemetry Matrix Controller Loops ── */
+  var telId = null;
+
+  function startTel() {
+    stopTel();
+    
+    if(!renderer) {
+      init3DSpace();
+    }
+
+    telId = setInterval(function() {
+      const usePythonBackend = true; 
+
+      if (usePythonBackend) {
+        fetch('http://localhost:5000/api/telemetry')
+          .then(res => res.json())
+          .then(data => {
+             let displayAccel = data.accelZ;
+             if (displayAccel < 3.0) displayAccel *= 9.81; 
+             updateUIAnd3D(data.roll, data.pitch, data.yaw, displayAccel);
+          })
+          .catch(err => {
+             document.getElementById('gx').innerHTML = '<span class="text-orange">OFFLINE</span>';
+             document.getElementById('gy').innerHTML = '<span class="text-orange">OFFLINE</span>';
+             document.getElementById('gz').innerHTML = '<span class="text-orange">OFFLINE</span>';
+          });
+      } else {
+        let roll = Math.sin(Date.now() * 0.002) * 12;      
+        let pitch = Math.cos(Date.now() * 0.0015) * 9;     
+        let yaw = (Date.now() * 0.02) % 360;                
+        let accelZ = (9.81 + Math.random() * 0.15 - 0.075);
+        
+        updateUIAnd3D(roll, pitch, yaw, accelZ);
+      }
+    }, 20); 
+  }
+
+  function updateUIAnd3D(r, p, y, az) {
+    document.getElementById('gx').textContent = r.toFixed(2) + "°";
+    document.getElementById('gy').textContent = p.toFixed(2) + "°";
+    document.getElementById('gz').textContent = y.toFixed(2) + "°";
+    document.getElementById('az').textContent = az.toFixed(2);
+
+    if (droneGroup) {
+      // ── FIXED COORDINATE MATRIX WRAPPING ──
+      droneGroup.rotation.x = p * Math.PI / 180;   // Pitch -> X Axis
+      droneGroup.rotation.z = r * Math.PI / 180;   // Roll -> Z Axis (Corrected sign)
+      droneGroup.rotation.y = -y * Math.PI / 180;  // Yaw -> Y Axis (Inverted coordinate wrapper)
+    }
+  }
+
+  function stopTel() {
+    if (telId) { clearInterval(telId); telId = null; }
+  }
+
+  /* ── Feedback ── */
+  function pick(el) {
+    document.querySelectorAll('.emoji-opt').forEach(function(e) { e.classList.remove('picked'); });
+    el.classList.add('picked');
+  }
+
+  function disconnect() {
+    go('s-welcome');
+  }
+
+  /* ── Kids Lab Interactive Overlay Logic ── */
+  const droneDataKids = {
+    fc: {
+      title: "Flight Controller 🧠",
+      desc: "The drone's <b>brain!</b> It contains small computing sensors that feel if the drone is tipping over and constantly commands everything else to keep your flight perfectly balanced."
+    },
+    motor: {
+      title: "Electric Motors ⚡",
+      desc: "The drone's <b>muscles!</b> They take battery electricity and turn it into super-fast spinning motion to drive the propellers hundreds of times every single second."
+    },
+    propeller: {
+      title: "Propellers (Props) 🌪️",
+      desc: "The drone's <b>wings!</b> As they slice through the air quickly, they push wind down to generate 'lift', countering gravity to pull your drone up into the sky."
+    },
+    esc: {
+      title: "ESC (Speed Controller) 🚦",
+      desc: "The drone's <b>translator and traffic cop!</b> It converts commands from the brain into exact electrical pulses telling the muscles exactly how fast or slow to move."
+    }
+  };
+
+  function openDroneModal() {
+    document.getElementById('droneModal').classList.add('active');
+  }
+
+  function closeDroneModal() {
+    document.getElementById('droneModal').classList.remove('active');
+    document.getElementById('partTitle').innerHTML = "Hover over a part! 🛸";
+    document.getElementById('partDesc').innerHTML = "Point at any component on the blueprint setup diagram to learn how it gives your drone superpowers!";
+    document.querySelectorAll('.hoverable-part').forEach(p => p.classList.remove('active-part'));
+  }
+
+  function closeDroneModalOnOverlay(e) {
+    if (e.target.id === 'droneModal') {
+      closeDroneModal();
+    }
+  }
+
+  function showPartInfo(partKey) {
+    document.querySelectorAll('.hoverable-part').forEach(p => p.classList.remove('active-part'));
+    
+    if(partKey === 'motor') {
+      document.getElementById('part-motor1').classList.add('active-part');
+      document.getElementById('part-motor2').classList.add('active-part');
+      document.getElementById('part-motor3').classList.add('active-part');
+      document.getElementById('part-motor4').classList.add('active-part');
+    } else if(partKey === 'propeller') {
+      document.getElementById('part-prop1').classList.add('active-part');
+      document.getElementById('part-prop2').classList.add('active-part');
+    } else if(partKey === 'esc') {
+      document.getElementById('part-esc').classList.add('active-part');
+      document.getElementById('part-esc2').classList.add('active-part');
+    } else {
+      document.getElementById('part-' + partKey).classList.add('active-part');
+    }
+
+    const targetData = droneDataKids[partKey];
+    if (targetData) {
+      document.getElementById('partTitle').innerHTML = targetData.title;
+      document.getElementById('partDesc').innerHTML = targetData.desc;
+    }
+  }
+</script>
+</body>
+</html>
