@@ -26,10 +26,11 @@ motor_power_target = 0
 cf_handle = None
 scf_handle = None
 connection_trigger = threading.Event()
-last_packet_time = 0  # Global heartbeat tracker for hardware power validation
+last_packet_time = 0  
 
 # --- HTTP API REST ENDPOINT ---
 app = Flask(__name__)
+# Apply CORS globally across the app to safely bridge standard UI traffic and local API
 CORS(app)
 
 @app.route('/api/telemetry', methods=['GET'])
@@ -40,7 +41,7 @@ def get_telemetry():
 def connect_hardware():
     global telemetry_data, cf_handle
     
-    if telemetry_data["connected"] and cf_handle is not None and cf_handle.is_connected:
+    if telemetry_data["connected"] and cf_handle is not None and getattr(cf_handle, 'is_connected', False):
         return jsonify({"status": "already_connected"})
     
     telemetry_data["connected"] = False
@@ -59,10 +60,11 @@ def connect_hardware():
 
 @app.route('/api/disconnect', methods=['POST'])
 def disconnect_hardware():
-    global cf_handle, telemetry_data
+    global cf_handle, telemetry_data, motor_power_target
     print("[API] Explicit disconnect request received from UI.")
     
     telemetry_data["connected"] = False 
+    motor_power_target = 0 
     
     if cf_handle is not None:
         try:
@@ -94,7 +96,7 @@ def disarm_motors():
 # --- CRAZYFLIE HARDWARE INTERACTION LOOP ---
 def log_data_callback(timestamp, data, logconf):
     global telemetry_data, last_packet_time
-    last_packet_time = time.time()  # Feed the watchdog every time a real hardware packet lands
+    last_packet_time = time.time() 
     
     telemetry_data["roll"] = data['stateEstimate.roll']
     telemetry_data["pitch"] = data['stateEstimate.pitch']
@@ -109,6 +111,7 @@ def crazyflie_worker():
     global motor_power_target, telemetry_data, cf_handle, scf_handle, last_packet_time
     
     cflib.crtp.init_drivers()
+    current_log_config = None
     
     while True:
         print("[Radio Engine] Idle. Waiting for UI 'Connect Now' trigger...")
@@ -120,33 +123,35 @@ def crazyflie_worker():
             
         print(f"[Radio Engine] Spawning connection to path: {URI}...")
         try:
-            cf_handle = Crazyflie(rw_cache='./cache')
+            # Disable cache to prevent ghost log blocks
+            cf_handle = Crazyflie(rw_cache=None) 
             with SyncCrazyflie(URI, cf=cf_handle) as scf:
                 scf_handle = scf
                 print("[Radio Engine] Connected! Initiating high-fidelity log channels...")
                 
-                # Seed heartbeat baseline timestamp directly upon successful link entry
-                last_packet_time = time.time()
+                # Watchdog grace period
+                last_packet_time = time.time() + 2.0 
                 telemetry_data["connected"] = True
                 
-                log_config = LogConfig(name='StateEstimate', period_in_ms=20)
-                log_config.add_variable('stateEstimate.roll', 'float')
-                log_config.add_variable('stateEstimate.pitch', 'float')
-                log_config.add_variable('stateEstimate.yaw', 'float')
+                # Dynamic log naming
+                block_name = f'StateEst_{int(time.time() * 1000)}'
+                current_log_config = LogConfig(name=block_name, period_in_ms=20)
+                current_log_config.add_variable('stateEstimate.roll', 'float')
+                current_log_config.add_variable('stateEstimate.pitch', 'float')
+                current_log_config.add_variable('stateEstimate.yaw', 'float')
                 
-                log_config.data_received_cb.add_callback(log_data_callback)
-                scf.cf.log.add_config(log_config)
-                log_config.start()
+                current_log_config.data_received_cb.add_callback(log_data_callback)
+                scf.cf.log.add_config(current_log_config)
+                current_log_config.start()
                 
                 current_motor_power = 0
                 
                 while cf_handle.is_connected and telemetry_data["connected"]:
-                    # CRITICAL FIX: Heartbeat Watchdog verification loop
-                    # If log_data_callback stops firing for over 1.0 second, the FC has lost power.
+                    # Watchdog
                     if time.time() - last_packet_time > 1.0:
                         print("[Hardware Watchdog] Telemetry stream frozen! Flight Controller unpowered.")
                         telemetry_data["connected"] = False
-                        break  # Break loop to force safe clean closure in finally block
+                        break  
                     
                     if current_motor_power != motor_power_target:
                         if motor_power_target > 0:
@@ -183,8 +188,23 @@ def crazyflie_worker():
         except Exception as e:
             print(f"[Radio Engine Exception] Driver error: {e}.")
         finally:
+            # Clean up logs
+            if current_log_config is not None:
+                try:
+                    current_log_config.stop()
+                except:
+                    pass
+                current_log_config = None
+
             telemetry_data["connected"] = False
             motor_power_target = 0
+            
+            if cf_handle is not None and getattr(cf_handle, 'is_connected', False):
+                try:
+                    cf_handle.close_link()
+                except:
+                    pass
+                    
             print("[Radio Engine] Disconnected from hardware link. Returning to sleep states.")
 
 if __name__ == '__main__':
